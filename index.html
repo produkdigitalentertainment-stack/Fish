@@ -1203,7 +1203,7 @@ document.querySelectorAll(SEL).forEach(i=>{for(const k in A)i.setAttribute(k,A[k
 {const pi=document.getElementById('pi');if(pi){pi.setAttribute('inputmode','text');pi.setAttribute('autocapitalize','off')}}
 const ci=document.getElementById('ci');if(ci){ci.setAttribute('enterkeyhint','send');ci.setAttribute('autocapitalize','sentences');ci.setAttribute('inputmode','text')}
 function landLock(){if(!matchMedia('(pointer:coarse)').matches)return;try{if(!document.fullscreenElement){const r=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;r&&r.call(document.documentElement)}}catch(e){}try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
-document.addEventListener('focusin',e=>{if(isT(e.target)){KB=true;if(!(e.target.closest&&e.target.closest('#rptp')))landLock()}});
+document.addEventListener('focusin',e=>{if(isT(e.target)&&!e.target.closest('#vc')){KB=true;if(!(e.target.closest&&e.target.closest('#rptp')))landLock()}});
 document.addEventListener('focusout',()=>{setTimeout(()=>{if(!isT(document.activeElement)){KB=false;updPort();rs();if(typeof ED!='undefined'&&(ED||playing))draw()}},400)});
 })();
 
@@ -3597,6 +3597,10 @@ body.chat-on #hbw,body.chat-on #hbw *,body.chat-on #joy,body.chat-on #joy *,body
 #vc .m small{float:right;opacity:.75;font-size:2.8cqw}
 #vc .m em{font-style:normal;font-size:2.6cqw;margin-left:2cqw;padding:0 2cqw;border:1px solid #6fbaff;border-radius:3cqw;background:#1650b0}
 #vc .m p{margin:1cqw 0 0;display:table;max-width:100%;padding:1.2cqw 3cqw;border:1px solid #6fb4f5;border-radius:3cqw;background:#0b3a8ccc;word-break:break-word}
+#vc.ketik input,#vc.ketik .b button{top:19%;height:11%}
+#vc.ketik input{left:4%;width:66%;background:#06183f;border:2px solid #7fc4ff;border-radius:4cqw;padding:0 3cqw;z-index:2}
+#vc.ketik .b button{background:#1a7ae0;color:#fff;font:700 3.6cqw system-ui;z-index:2}
+#vc.ketik .l{top:31%}
 #vc input{position:absolute;left:11.5%;width:57%;top:88%;height:8%;border:0;outline:0;background:transparent;color:#fff;font-size:max(14px,3.6cqw);-webkit-user-select:text!important;user-select:text!important}
 </style><script>(function(){
 const app=document.getElementById('app'),c=document.createElement('div');c.id='vc';
@@ -3624,7 +3628,7 @@ function draw(paksa){
 }
 function masuk(sn){
  const v=sn.val(),u=sn.key;if(!v||!v.msg||!v.mid||v.msg.charAt(0)=='~'||seen[u]==v.mid||Date.now()-v.mid>3600000)return;
- seen[u]=v.mid;msgs.push({u,n:String(v.n||'Pemain'),lv:v.lv|0,sv:v.sv||1,x:String(v.msg),t:v.mid});
+ seen[u]=v.mid;if(U&&u==U.uid&&msgs.some(m=>m.u==u&&m.x==String(v.msg)&&Math.abs(m.t-v.mid)<60000))return;msgs.push({u,n:String(v.n||'Pemain'),lv:v.lv|0,sv:v.sv||1,x:String(v.msg),t:v.mid});
  msgs.sort((a,b)=>a.t-b.t);if(msgs.length>100)msgs.shift();
  if(c.style.display!='flex'&&u!=U.uid&&v.mid>mulai-5000)titik(1);
  if(!(u in ava)){ava[u]='';db.ref('avatars/'+u).once('value').then(s=>{const a=s.val();if(typeof a=='string'&&a.startsWith('data:image/')){ava[u]=a;draw()}}).catch(()=>{})}
@@ -3637,10 +3641,14 @@ const titik=a=>{let d=document.getElementById('vdot');if(!d){d=document.createEl
 addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#bc'))return;e.stopImmediatePropagation();e.preventDefault();tab='g';c.style.display='flex';titik(0);draw(true)},true);
 c.querySelector('.h').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(t=='x'){inp.blur();c.style.display='none'}else{tab=t;draw(true)}};
 c.querySelector('.b button').onpointerdown=e=>e.preventDefault();
-c.querySelector('form').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;document.getElementById('ci').value=inp.value;if(DEMO||!U){toast('Mode offline: chat tidak terkirim');return}const teks=inp.value.trim(),sejak=Date.now();if(sendChat()>0){inp.value='';setTimeout(()=>{if(!msgs.some(m=>m.u==U.uid&&m.t>sejak-60000))toast('Pesan belum terkirim. Cek koneksi atau Rules.',3500)},6000)}};
-inp.onkeydown=inp.onkeyup=e=>e.stopPropagation();
-const vv=window.visualViewport;
-if(vv){const fit=()=>{const k=document.activeElement==inp&&vv.width>vv.height;if(k&&!c.style.width)c.style.width=c.offsetWidth+'px';if(!k)c.style.width='';c.style.aspectRatio=k?'auto':'';c.style.height=k?vv.height+'px':'100%';list.scrollTop=list.scrollHeight};vv.addEventListener('resize',fit);inp.addEventListener('blur',fit)}
+function kirim(){const x=cln(inp.value,50);if(!x)return;
+ if(DEMO||!U||!db){info('Mode offline: chat tidak bisa dikirim.');return}
+ const m={u:U.uid,n:String(S.name||'Aku'),lv:S.lv|0,sv:VSV,x,t:Date.now()};msgs.push(m);inp.value='';P.msg=x;P.mt=4;draw(true);
+ db.ref('players/'+U.uid).update({msg:x,mid:firebase.database.ServerValue.TIMESTAMP}).catch(e=>{m.x='⚠️ Gagal: '+x+' ('+(e.code||e.message)+')';draw(true)})}
+function info(x){msgs.push({u:'-',n:'Info',lv:0,sv:VSV,x,t:Date.now()});draw(true)}
+c.querySelector('form').onsubmit=e=>{e.preventDefault();kirim()};
+inp.onfocus=()=>c.classList.add('ketik');inp.onblur=()=>c.classList.remove('ketik');
+inp.onkeyup=e=>e.stopPropagation();inp.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter'){e.preventDefault();kirim()}};
 setInterval(()=>{if(!playing&&c.style.display=='flex')c.style.display='none'},800);
 })();</script>
 <style>
