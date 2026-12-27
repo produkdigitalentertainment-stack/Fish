@@ -3854,7 +3854,7 @@ g.save();g.translate(hx,hy);g.scale(m,1);g.rotate(Math.atan2(dy,dx)-Math.atan2(-
  return '<img alt="" src="'+url+'" style="width:'+n+'px;height:'+n*1.25+'px">'};
 const _e=eqChar;eqChar=function(){const o=_e.apply(this,arguments),on=(S.char|0)===7;
  if(on){o[0]='<div>'+pv(96)+'</div><div style="font-size:18px">Hoodie Biru Cewek</div><div style="font-size:12px;color:#2a8a3a">Dipakai</div>';o[1]=o[1].replace(/class="et sel"/g,'class="et"').replace(/<span class="ck">.*?<\/span>/g,'')}
- const punya=ISADM||S.own7;o[1]+='<div class="et'+(on?' sel':'')+'" data-cw="1">'+pv(44)+(punya?'':'<span style="position:absolute;right:2px;bottom:2px;font-size:11px;background:#c01a4a;color:#fff;border-radius:6px;padding:0 4px">Bundle</span>')+'</div>';return o};
+ const punya=ISADM||S.own7;if(!punya)return o;o[1]+='<div class="et'+(on?' sel':'')+'" data-cw="1">'+pv(44)+(punya?'':'<span style="position:absolute;right:2px;bottom:2px;font-size:11px;background:#c01a4a;color:#fff;border-radius:6px;padding:0 4px">Bundle</span>')+'</div>';return o};
 document.getElementById('eq').addEventListener('click',e=>{if(EQ.tab!=='char')return;const t=e.target.closest&&e.target.closest('[data-cw],[data-i]');if(!t)return;
  if(t.dataset.cw){if(!ISADM&&!S.own7){e.stopPropagation();openSh('bundle');return}S.char=7;if(!walk(P.x,P.y)){fixSpawn();if(!walk(P.x,P.y))Object.assign(P,rp())}}else if(t.dataset.i==='0'&&(S.char|0)===7)S.char=6;else return;save();ui();renderEq()},true);
 })();
@@ -3870,7 +3870,7 @@ let url='';const foto=()=>{const s=SPX.c2;if(!url&&s&&s.width){const c=document.
 const _r=renderSh;renderSh=function(msg){const r=_r.apply(this,arguments);const sd=document.querySelector('#sh .sd');if(!sd)return r;
  sd.insertAdjacentHTML('afterbegin','<button style="position:relative" data-t="bundle" class="'+(SHT==='bundle'?'on':'')+'">'+kado+'<span>Bundle</span><b style="position:absolute;top:-2px;right:-2px;font-size:8px;background:#c01a4a;color:#fff;border-radius:6px;padding:0 4px">BARU</b></button>');
  if(SHT==='bundle'){while(sd.nextSibling)sd.nextSibling.remove();const punya=ISADM||S.own7;
-  sd.insertAdjacentHTML('afterend','<div id="bd"><div class="k"><div class="rb">\u2605 BUNDLE \u2605</div><img alt="" src="'+foto()+'" style="height:150px;filter:drop-shadow(0 0 10px #fff)"><div style="text-align:center"><div style="font-size:19px;font-weight:800">\u2728 Gadis Rambut Putih</div><div style="font-size:12px;margin:4px 0 10px">Karakter Hoodie Biru Cewek, milik selamanya</div>'+(punya?'<b>\u2714 Sudah dimiliki</b>':'<button class="buy" data-bd="1" style="display:inline-flex;gap:4px;align-items:center">'+ic.cry+HARGA.toLocaleString('id-ID')+'</button>')+'</div></div></div>')}
+  sd.insertAdjacentHTML('afterend','<div id="bd"><div class="k" style="min-height:150px"><div class="rb">\u2605 BUNDLE \u2605</div><div style="text-align:center"><div style="font-size:40px">\u{1F381}</div><div style="font-size:22px;font-weight:800">Akan Tersedia</div><div style="font-size:12px;margin-top:4px">Nantikan karakter baru</div></div></div></div>')}
  return r};
 document.getElementById('sh').addEventListener('click',e=>{if(!e.target.closest('[data-bd]')||S.own7)return;
  if((S.cr|0)<HARGA){toast('Kristal kurang, butuh '+HARGA,2000);return}
