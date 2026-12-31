@@ -30,7 +30,9 @@ btn(mode=='ask'?'Ya':'OK','#1a64d0',function(){return mode=='in'?i.value:true});
 ['click','pointerdown','keydown'].forEach(function(n){o.addEventListener(n,function(e){e.stopPropagation()})});
 o.appendChild(c);(document.fullscreenElement||document.body||document.documentElement).appendChild(o)})})}
 window.vAsk=function(m){return dlg(m,'ask')};window.vInput=function(m,d){return dlg(m,'in',d)};window.alert=function(m){dlg(String(m),'info')}})();</script>
-<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><script>/* kembali ke layar penuh pada ketukan berikutnya (HP) */
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><script>/* dibuka dari ikon aplikasi: sudah layar penuh, jangan minta lagi */
+if(matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement){Element.prototype.requestFullscreen=Element.prototype.webkitRequestFullscreen=function(){return Promise.resolve()}}</script>
+<script>/* kembali ke layar penuh pada ketukan berikutnya (HP) */
 (function(){if(!matchMedia('(pointer:coarse)').matches)return;
 addEventListener('click',function(e){try{var d=document,el=d.documentElement,t=e.target;if(d.fullscreenElement||d.webkitFullscreenElement||window.__noFS||(t&&t.closest&&t.closest('#rptp,#vc')))return;
 var r=el.requestFullscreen||el.webkitRequestFullscreen;if(!r)return;var p=r.call(el);var kunci=function(){try{screen.orientation.lock('landscape').catch(function(){})}catch(_){}};if(p&&p.then)p.then(kunci,function(){});else kunci()}catch(_){}},true)})();</script>
